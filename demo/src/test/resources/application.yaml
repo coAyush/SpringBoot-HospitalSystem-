@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: Hospital-Test
+
+  # Use H2 Database for tests (Fast and isolated)
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: password
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      # This is the key: it creates tables when the test starts and deletes them when it ends
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: false
